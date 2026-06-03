@@ -9,3 +9,19 @@ function updateClock() {
 
 updateClock();
 setInterval(updateClock, 1000);
+
+const addTaskButton = document.getElementById('add-task-btn');
+addTaskButton.addEventListener('click', function() {
+    const taskInput = document.getElementById('task-input');
+    const taskText = taskInput.value.trim();
+    if (taskText) {
+        const taskList = document.getElementById('task-list');
+        const newTask = document.createElement('div');
+        newTask.textContent = taskText;
+        newTask.classList.add('task-item');
+        taskList.appendChild(newTask);
+        taskInput.value = '';
+    };
+});
+
+
