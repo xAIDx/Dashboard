@@ -1,0 +1,50 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Sage UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --bg-main: #0f111a;       /* Самый глубокий темный фон для всего сайта */
+    --bg-card: #151824;       /* Светлеющий фон для карточек и панелей */
+    --bg-sidebar: #0b0d14;    /* Чуть более плотный темный для бокового меню */
+    
+    --text-main: #f0f2f5;     /* Белый мягкий цвет для основных заголовков */
+    --text-muted: #787f95;    /* Серый цвет для второстепенного текста и дат */
+    
+    --accent-purple: #7c4dff; /* Основной неоновый акцент (кнопки, активные элементы) */
+    --accent-green: #00e676;  /* Цвет для успешных метрик и выполненных задач */
+    
+    --border-color: #222638;  /* Тонкие границы для разделения блоков */
+    --transition-fast: 0.3s ease;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; /* элементы идут сверху вниз */
+}
+
+.header {
+    color: var(--text-main);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;  /* Три строки выше делают так чтобы текст сам вставал в центр */
+    background: var(--bg-card);
+    height: 100px;
+    font-size: bold;
+    margin: 20px;
+    border-radius: 12px;
+}
+
+.header-space, #clock {
+    flex: 1; /* Заставляет этот элемент занимать все доступное пространство слева от заголовка */
+}
+
+#clock {
+    text-align: right; /* Выравнивание часов по правому краю */
+}
