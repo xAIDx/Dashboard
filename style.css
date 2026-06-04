@@ -128,8 +128,17 @@ body {
 }
 
 .task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     background: var(--bg-sidebar);
     border-radius: 8px;
     padding: 12px;
-    z-index: 1;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    filter: invert(1);
 }
