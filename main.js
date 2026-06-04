@@ -1,3 +1,5 @@
+let tasks = [];
+
 function updateClock() {
     const now = new Date();
     const hours = now.getHours().toString().padStart(2, '0');
@@ -24,28 +26,25 @@ function updateStatus() {
             document.getElementById('progress').textContent = progress;
         }
 
-const addTaskButton = document.getElementById('add-task-btn');
-addTaskButton.addEventListener('click', function() {
-    const taskInput = document.getElementById('task-input');
-    const taskText = taskInput.value.trim();
-    if (taskText) {
+function renderTasks(task) {
         const taskList = document.getElementById('task-list');
         const newTask = document.createElement('div');
         const taskSpan = document.createElement('span');
-        taskSpan.textContent = taskText;
+        taskSpan.textContent = task.text;
         newTask.appendChild(taskSpan);
         newTask.classList.add('task-item');
         taskList.appendChild(newTask);
-        taskInput.value = '';
         updateStatus();
     
+        
         const deleteBtn = document.createElement('button');
             deleteBtn.classList.add('delete-btn');
             deleteBtn.textContent = '🗑';
-            deleteBtn.style.width = '30px';
-            deleteBtn.style.height = '30px';
             deleteBtn.addEventListener('click', function() {
             newTask.remove();
+            tasks = tasks.filter(t => t.id !== task.id);
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+            updateStatus();
         });
         newTask.appendChild(deleteBtn);
 
@@ -53,6 +52,7 @@ addTaskButton.addEventListener('click', function() {
         checkbox.type = 'checkbox';
         newTask.appendChild(checkbox);
         checkbox.addEventListener('change', function() {
+            task.completed = checkbox.checked;
             if(checkbox.checked) {
                 taskSpan.style.textDecoration = 'line-through';
                 taskSpan.style.opacity = '0.5';
@@ -61,10 +61,56 @@ addTaskButton.addEventListener('click', function() {
                 taskSpan.style.textDecoration = 'none';
                 taskSpan.style.opacity = '1';
             }
-            updateStatus();
+
+        localStorage.setItem('tasks', JSON.stringify(tasks));
+        updateStatus();
+        
         });
+
+        checkbox.checked = task.completed;
+        if(task.completed) {
+            taskSpan.style.textDecoration = 'line-through';
+            taskSpan.style.opacity = '0.5';
+        }
+    }
+
+
+const addTaskButton = document.getElementById('add-task-btn');
+addTaskButton.addEventListener('click', function() {
+    const taskInput = document.getElementById('task-input');
+    const taskText = taskInput.value.trim();
+    if (taskText) {
+        const task = {
+            id: Date.now(),
+            text: taskText,
+            completed: false
+        };
+        tasks.push(task);
+        localStorage.setItem('tasks', JSON.stringify(tasks));
+        renderTasks(task);
+        taskInput.value = '';
     };
     
 });
 
 
+const savedTasks = localStorage.getItem('tasks');
+if (savedTasks) {
+    tasks = JSON.parse(savedTasks);
+}
+tasks.forEach(task => renderTasks(task));
+
+
+document.querySelector('.search-bar').addEventListener('input', function() {
+    const searchText = this.value.toLowerCase();
+    const allTasks = document.querySelectorAll('.task-item');
+
+    allTasks.forEach(function(task) {
+        const taskText = task.querySelector('span').textContent.toLowerCase();
+        if (taskText.includes(searchText)) {
+            task.style.display = 'flex';
+        } else {
+            task.style.display = 'none';
+        }
+    });
+});
