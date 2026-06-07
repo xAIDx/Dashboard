@@ -17,7 +17,7 @@
     --accent-green: #00e676;  /* Цвет для успешных метрик и выполненных задач */
     
     --border-color: #222638;  /* Тонкие границы для разделения блоков */
-    --transition-fast: 0.3s ease;
+    --transition-fast: 0.5s ease;
 }
 
 body {
@@ -141,4 +141,57 @@ body {
     border: none;
     cursor: pointer;
     filter: invert(1);
+}
+
+.active-btn {
+    background: var(--accent-purple) !important;
+    color: #fff !important;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.task-item {
+    animation: fadeIn 0.3s ease forwards;
+    transition: var(--transition-fast);
+}
+
+.task-item span {
+    flex: 1;
+    margin: 0 10px;
+}
+
+.task-item:hover {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    transition: var(--transition-fast);
+}
+
+.delete-btn:hover {
+    filter: invert(1) brightness(0.7);
+    transition: var(--transition-fast);
+}
+
+@media (max-width: 768px) {
+    .cards-container {
+        flex-direction: column;
+    }
+
+    .header {
+        margin: 10px;
+        height: auto;
+        padding: 15px;
+    }
+
+    .control-panel {
+        margin: 10px;
+    }
 }

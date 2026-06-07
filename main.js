@@ -31,11 +31,10 @@ function renderTasks(task) {
         const newTask = document.createElement('div');
         const taskSpan = document.createElement('span');
         taskSpan.textContent = task.text;
-        newTask.appendChild(taskSpan);
+        
         newTask.classList.add('task-item');
         taskList.appendChild(newTask);
         updateStatus();
-    
         
         const deleteBtn = document.createElement('button');
             deleteBtn.classList.add('delete-btn');
@@ -46,7 +45,6 @@ function renderTasks(task) {
             localStorage.setItem('tasks', JSON.stringify(tasks));
             updateStatus();
         });
-        newTask.appendChild(deleteBtn);
 
         const checkbox = document.createElement('input');
         checkbox.type = 'checkbox';
@@ -66,6 +64,12 @@ function renderTasks(task) {
         updateStatus();
         
         });
+
+        newTask.appendChild(checkbox);
+        newTask.appendChild(taskSpan);
+        newTask.appendChild(deleteBtn);
+        taskList.appendChild(newTask);
+        updateStatus();
 
         checkbox.checked = task.completed;
         if(task.completed) {
@@ -89,6 +93,11 @@ addTaskButton.addEventListener('click', function() {
         localStorage.setItem('tasks', JSON.stringify(tasks));
         renderTasks(task);
         taskInput.value = '';
+
+        const activeBtn = document.querySelector('.active-btn');
+        if (activeBtn) {
+            activeBtn.click();
+        }
     };
     
 });
@@ -108,6 +117,44 @@ document.querySelector('.search-bar').addEventListener('input', function() {
     allTasks.forEach(function(task) {
         const taskText = task.querySelector('span').textContent.toLowerCase();
         if (taskText.includes(searchText)) {
+            task.style.display = 'flex';
+        } else {
+            task.style.display = 'none';
+        }
+    });
+});
+
+document.getElementById('filter-all').addEventListener('click', function() {
+    document.querySelectorAll('.task-filters button').forEach(btn => btn.classList.remove('active-btn'));
+    this.classList.add('active-btn');
+    const allTasks = document.querySelectorAll('.task-item');
+    allTasks.forEach(function(task) {
+        task.style.display = 'flex';
+    });
+});
+
+
+document.getElementById('filter-active').addEventListener('click', function() {
+    document.querySelectorAll('.task-filters button').forEach(btn => btn.classList.remove('active-btn'));
+    this.classList.add('active-btn');
+    const allTasks = document.querySelectorAll('.task-item');
+    allTasks.forEach(function(task) {
+        const checkbox = task.querySelector('input[type="checkbox"]');
+        if(!checkbox.checked) {
+            task.style.display = 'flex';
+        } else {
+            task.style.display = 'none';
+        }
+    });
+});
+
+document.getElementById('filter-completed').addEventListener('click', function() {
+    document.querySelectorAll('.task-filters button').forEach(btn => btn.classList.remove('active-btn'));
+    this.classList.add('active-btn');
+    const allTasks = document.querySelectorAll('.task-item');
+    allTasks.forEach(function(task) {
+        const checkbox = task.querySelector('input[type="checkbox"]');
+        if(checkbox.checked) {
             task.style.display = 'flex';
         } else {
             task.style.display = 'none';
