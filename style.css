@@ -6,17 +6,17 @@
 }
 
 :root {
-    --bg-main: #0f111a;       /* Самый глубокий темный фон для всего сайта */
-    --bg-card: #151824;       /* Светлеющий фон для карточек и панелей */
-    --bg-sidebar: #0b0d14;    /* Чуть более плотный темный для бокового меню */
-    
-    --text-main: #f0f2f5;     /* Белый мягкий цвет для основных заголовков */
-    --text-muted: #787f95;    /* Серый цвет для второстепенного текста и дат */
-    
-    --accent-purple: #7c4dff; /* Основной неоновый акцент (кнопки, активные элементы) */
-    --accent-green: #00e676;  /* Цвет для успешных метрик и выполненных задач */
-    
-    --border-color: #222638;  /* Тонкие границы для разделения блоков */
+    --bg-main: #0f111a;
+    --bg-card: #151824;
+    --bg-sidebar: #0b0d14;
+
+    --text-main: #f0f2f5;
+    --text-muted: #787f95;
+
+    --accent-purple: #7c4dff;
+    --accent-green: #00e676;
+
+    --border-color: #222638;
     --transition-fast: 0.5s ease;
 }
 
@@ -25,7 +25,7 @@ body {
     color: var(--text-main);
     min-height: 100vh;
     display: flex;
-    flex-direction: column; /* элементы идут сверху вниз */
+    flex-direction: column;
 }
 
 .header {
@@ -33,7 +33,7 @@ body {
     padding: 20px;
     display: flex;
     align-items: center;
-    justify-content: center;  /* Три строки выше делают так чтобы текст сам вставал в центр */
+    justify-content: center;
     background: var(--bg-card);
     height: 100px;
     font-size: bold;
@@ -43,11 +43,11 @@ body {
 }
 
 .header-space, #clock {
-    flex: 1; /* Заставляет этот элемент занимать все доступное пространство слева от заголовка */
+    flex: 1;
 }
 
 #clock {
-    text-align: right; /* Выравнивание часов по правому краю */
+    text-align: right;
 }
 
 .cards-container {
@@ -57,7 +57,7 @@ body {
 }
 
 .card {
-    flex: 1; /* Каждая карточка занимает равное пространство */
+    flex: 1;
     background: var(--bg-card);
     border-radius: 12px;
     padding: 20px;
@@ -87,13 +87,13 @@ body {
     display: flex;
     gap: 10px;
 
-    
+
 }
 
 #filter-all, #filter-active, #filter-completed {
     gap: 10px;
     margin-bottom: 20px;
-    flex-wrap: wrap; /* Позволяет фильтрам переноситься на новую строку при недостатке места */
+    flex-wrap: wrap;
     background: var(--bg-sidebar);
     color: var(--text-muted);
     padding: 10px;
@@ -101,7 +101,7 @@ body {
 }
 
 #task-input {
-    flex: 1; /* Заставляет поле ввода занимать все доступное пространство */
+    flex: 1;
     padding: 10px;
     border-radius: 8px;
     border: 1px solid var(--border-color);
