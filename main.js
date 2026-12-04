@@ -1,3 +1,5 @@
+import { saveTasks, loadTasks } from "./storage.js";
+
 let tasks = [];
 
 function updateClock() {
@@ -12,10 +14,6 @@ function updateClock() {
 
 updateClock();
 setInterval(updateClock, 1000);
-
-function saveTasks() {
-  localStorage.setItem("tasks", JSON.stringify(tasks));
-}
 
 function updateStatus() {
   const total = document.querySelectorAll(".task-item").length;
@@ -59,14 +57,14 @@ function renderTask(task) {
   checkbox.addEventListener("change", function () {
     task.completed = checkbox.checked;
     setCompletedStyle(taskSpan, checkbox.checked);
-    saveTasks();
+    saveTasks(tasks);
     updateStatus();
   });
 
   deleteBtn.addEventListener("click", function () {
     taskItem.remove();
     tasks = tasks.filter((t) => t.id !== task.id);
-    saveTasks();
+    saveTasks(tasks);
     updateStatus();
   });
 
@@ -79,6 +77,9 @@ function renderTask(task) {
 
   updateStatus();
 }
+
+tasks = loadTasks();
+tasks.forEach((task) => renderTask(task));
 
 const addTaskButton = document.getElementById("add-task-btn");
 
@@ -94,7 +95,7 @@ addTaskButton.addEventListener("click", function () {
     };
 
     tasks.push(task);
-    saveTasks();
+    saveTasks(tasks);
 
     renderTask(task);
 
@@ -106,12 +107,6 @@ addTaskButton.addEventListener("click", function () {
     }
   }
 });
-
-const savedTasks = localStorage.getItem("tasks");
-if (savedTasks) {
-  tasks = JSON.parse(savedTasks);
-}
-tasks.forEach((task) => renderTask(task));
 
 document.querySelector(".search-bar").addEventListener("input", function () {
   const searchText = this.value.toLowerCase();

@@ -1,49 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dashboard</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <div class="header">
-        <div class="header-space"></div>
-        <h1>DASHBOARD</h1>
-        <div id="clock"></div>
+      <div class="header-space"></div>
+      <h1>DASHBOARD</h1>
+      <div id="clock"></div>
     </div>
 
     <div class="cards-container">
-    <div class="card">
+      <div class="card">
         <p class="card-label">Всего задач</p>
         <p class="card-number" id="total">0</p>
-    </div>
-    <div class="card">
+      </div>
+      <div class="card">
         <p class="card-label">Выполнено</p>
         <p class="card-number" id="done">0</p>
-    </div>
-    <div class="card">
+      </div>
+      <div class="card">
         <p class="card-label">Прогресс%</p>
         <p class="card-number" id="progress">0%</p>
+      </div>
     </div>
-</div>
 
     <div class="control-panel">
-        <input type="text" class="search-bar" placeholder="Поиск...">
-        <div class="task-filters">
-            <button id="filter-all">Все</button>
-            <button id="filter-active">Активные</button>
-            <button id="filter-completed">Выполненные</button>
-        </div>
-        <input type="text" id="task-input" placeholder="Добавить новую задачу">
-        <button id="add-task-btn">+</button>
+      <input type="text" class="search-bar" placeholder="Поиск..." />
+      <div class="task-filters">
+        <button id="filter-all">Все</button>
+        <button id="filter-active">Активные</button>
+        <button id="filter-completed">Выполненные</button>
+      </div>
+      <input type="text" id="task-input" placeholder="Добавить новую задачу" />
+      <button id="add-task-btn">+</button>
 
-    <div class="task-list" id="task-list"></div>
-    
+      <div class="task-list" id="task-list"></div>
     </div>
 
-    
-
-    <script src="main.js"></script>
-</body> 
+    <script type="module" src="main.js"></script>
+  </body>
 </html>
