@@ -1,4 +1,6 @@
 import { saveTasks, loadTasks } from "./storage.js";
+import { updateStatus, setCompletedStyle } from "./render.js";
+import { initFilters } from "./filters.js";
 
 let tasks = [];
 
@@ -14,28 +16,6 @@ function updateClock() {
 
 updateClock();
 setInterval(updateClock, 1000);
-
-function updateStatus() {
-  const total = document.querySelectorAll(".task-item").length;
-  const done = document.querySelectorAll(
-    '.task-item input[type="checkbox"]:checked',
-  ).length;
-  const progress = total > 0 ? Math.round((done / total) * 100) : 0;
-
-  document.getElementById("total").textContent = total;
-  document.getElementById("done").textContent = done;
-  document.getElementById("progress").textContent = progress + "%";
-}
-
-function setCompletedStyle(span, isCompleted) {
-  if (isCompleted) {
-    span.style.textDecoration = "line-through";
-    span.style.opacity = "0.5";
-  } else {
-    span.style.textDecoration = "none";
-    span.style.opacity = "1";
-  }
-}
 
 function renderTask(task) {
   const taskItem = document.createElement("div");
@@ -81,6 +61,8 @@ function renderTask(task) {
 tasks = loadTasks();
 tasks.forEach((task) => renderTask(task));
 
+initFilters();
+
 const addTaskButton = document.getElementById("add-task-btn");
 
 addTaskButton.addEventListener("click", function () {
@@ -116,34 +98,3 @@ document.querySelector(".search-bar").addEventListener("input", function () {
     item.style.display = itemText.includes(searchText) ? "flex" : "none";
   });
 });
-
-function setActiveFilter(button) {
-  document
-    .querySelectorAll(".task-filters button")
-    .forEach((btn) => btn.classList.remove("active-btn"));
-  button.classList.add("active-btn");
-}
-
-function applyFilter(shouldShow) {
-  document.querySelectorAll(".task-item").forEach(function (item) {
-    const checkbox = item.querySelector('input[type="checkbox"]');
-    item.style.display = shouldShow(checkbox) ? "flex" : "none";
-  });
-}
-
-document.getElementById("filter-all").addEventListener("click", function () {
-  setActiveFilter(this);
-  applyFilter(() => true);
-});
-
-document.getElementById("filter-active").addEventListener("click", function () {
-  setActiveFilter(this);
-  applyFilter((checkbox) => !checkbox.checked);
-});
-
-document
-  .getElementById("filter-completed")
-  .addEventListener("click", function () {
-    setActiveFilter(this);
-    applyFilter((checkbox) => checkbox.checked);
-  });
